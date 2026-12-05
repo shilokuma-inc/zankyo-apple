@@ -33,6 +33,7 @@ final class ZankyoUITests: XCTestCase {
         for _ in 0..<8 where !notice.isHittable {
             app.swipeUp()
         }
+        XCTAssertTrue(notice.isHittable, "スクロールしても著作権表示が画面に出ない")
         XCTAssertEqual(notice.label, "© 2026 Takumi Muraishi")
         XCTAssertTrue(app.staticTexts["settings_copyright_statement"].exists)
     }
