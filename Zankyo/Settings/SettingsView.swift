@@ -47,6 +47,10 @@ struct SettingsView: View {
                 } footer: {
                     Text("プレイ画面とアプリ全体の色・明るさ・書体が変わります。")
                 }
+                Section {
+                } footer: {
+                    CopyrightFooter()
+                }
             }
             .formStyle(.grouped)
             .navigationTitle("設定")
@@ -84,6 +88,19 @@ private struct PlayStyleRow: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// 設定のいちばん下に出す著作権表示。名義は訳さず、その下に説明を添える
+private struct CopyrightFooter: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(verbatim: AppCopyright.notice)
+                .accessibilityIdentifier("settings_copyright")
+            Text(verbatim: AppCopyright.statement)
+                .accessibilityIdentifier("settings_copyright_statement")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
